@@ -74,7 +74,7 @@ project_name/
 ├── Dockerfile
 └── README.md
 ├── docker-compose.yml           # TODO
-├── seeders/seed.py
+├── seeders/seed.py (defaults)
 └── docker-entrypoint.sh         # TODO
 
 
@@ -112,3 +112,4 @@ POST http://localhost:8080/api/v1/users/create-user
   "role": "Manager"
 }
 
+# farm_management
