@@ -6,3 +6,8 @@ python-jose
 passlib[bcrypt]
 pydantic[email]
 alembic
+flask_cors
+flask_jwt_extended
+flask_sqlalchemy
+flask_migrate
+flask_bcrypt

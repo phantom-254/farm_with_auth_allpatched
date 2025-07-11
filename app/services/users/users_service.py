@@ -6,3 +6,5 @@ from app.db.session import SessionLocal
 
 def create_user(user: UserCreate, db: SessionLocal): # type: ignore
     return create_user_repo(user, db)
+
+

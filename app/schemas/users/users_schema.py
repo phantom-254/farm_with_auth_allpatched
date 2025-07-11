@@ -1,20 +1,29 @@
-# User Schemas Validation
 import datetime
-from pydantic import BaseModel
+from typing import Optional
+from pydantic import BaseModel, EmailStr
+
 
 class UserBase(BaseModel):
     username: str
-    email: str
-    password: str
+    email: EmailStr
     name: str
     role: str
+    password: str
+
 
 class UserCreate(UserBase):
     pass
+    
+class UserUpdate(BaseModel):
+    username: Optional[str] = None
+    email: Optional[EmailStr] = None
+    password: Optional[str] = None
+    name: Optional[str] = None
+    role: Optional[str] = None
+
 
 class UserResponse(UserBase):
     id: int
-    email: str
     name: str
     role: str
     is_active: bool
@@ -22,4 +31,4 @@ class UserResponse(UserBase):
     updated_at: datetime.datetime
 
     class Config:
-        from_attributes = True
+        from_attributes = True 

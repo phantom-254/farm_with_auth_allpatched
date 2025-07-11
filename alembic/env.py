@@ -22,8 +22,8 @@ if config.config_file_name is not None:
 # from myapp.mymodel1 import Model1Base
 # from myapp.mymodel2 import Model2Base
 # target_metadata = [Model1Base.metadata, Model2Base.metadata]
-from app.db.session import Base
-from app.models import User
+from ..app.db.session import Base
+from ..app.models import User
 target_metadata = Base.metadata
 
 
