@@ -1,6 +1,6 @@
 from app.models.users.user_model import User
 from app.schemas.users.users_schema import UserCreate
-from sqlalchemy.orm import SessionLocal
+from app.db.session import SessionLocal
 import datetime
 
 def create_user(user: UserCreate, db:SessionLocal): 
