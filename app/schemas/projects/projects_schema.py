@@ -5,8 +5,8 @@ from datetime import date, datetime
 class ProjectBase(BaseModel):
     name: str
     type: str 
-    status:str =Literal ("planned","completed","in progress,paused")
-    start_date: date = None
+    status:str = Literal ["planned","completed","in progress","paused"]
+    start_date: date 
     budget:float = 0.0
 
 class ProjectCreate(ProjectBase):

@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from app.models.equipment.equipment_model import Equipment
-from app.schemas.equipment import EquipmentCreate, EquipmentUpdate
+from app.schemas.equipment.equipment_schema import EquipmentCreate, EquipmentUpdate
 from datetime import datetime
 
 # Create

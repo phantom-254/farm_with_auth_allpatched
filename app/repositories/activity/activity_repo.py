@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from app.models.activity.activity_model import Activity 
-from app.schemas.activity import ActivityCreate, ActivityUpdate
+from app.schemas.activity.activity_schema import ActivityCreate, ActivityUpdate
 from datetime import datetime
 from typing import Optional
 

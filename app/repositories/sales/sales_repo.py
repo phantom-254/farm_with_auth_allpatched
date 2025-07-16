@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from datetime import datetime
-from app.models.sales.sale_model import Sale
-from app.schemas.sales import SaleCreate, SaleUpdate  # assuming you have these
+from app.models.sales.sales_model import Sale
+from app.schemas.sales.sales_schema import SaleCreate, SaleUpdate  # assuming you have these
 
 # Create
 def create_sale(sale: SaleCreate, db: Session):

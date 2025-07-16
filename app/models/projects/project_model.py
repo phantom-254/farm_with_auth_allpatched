@@ -2,6 +2,8 @@ import datetime
 from sqlalchemy import Column, String, DateTime, Float,Boolean
 from sqlalchemy.dialects.mysql import VARCHAR
 from app.db.session import Base
+from sqlalchemy.orm import relationship
+
 
 class Project(Base):
     __tablename__ = "projects"
@@ -17,8 +19,11 @@ class Project(Base):
     is_deleted = Column(Boolean, default=False)
     deleted_at = Column(DateTime, nullable=True)
 
-sales = relationship("Sale", back_populates="project", cascade="all, delete")
-animals = relationship("Animal", back_populates="project")
-crops = relationship("Crop", back_populates="project")
+    # Define relationships
+    sales = relationship("Sale", back_populates="project", cascade="all, delete")
+    animals = relationship("Animal", back_populates="project")
+    crops = relationship("Crop", back_populates="project")
+
+
 
    

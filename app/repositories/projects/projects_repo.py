@@ -1,4 +1,4 @@
-from sqlalchemy.orm import SessionLocal
+from app.db.session import SessionLocal
 from app.models.projects.project_model import Project
 from app.schemas.projects.projects_schema import ProjectCreate, ProjectUpdate
 import datetime

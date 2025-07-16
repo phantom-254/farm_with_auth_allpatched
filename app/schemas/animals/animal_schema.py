@@ -7,7 +7,7 @@ class AnimalBase(BaseModel):
     species: str
     breed: str
     birth_date: date
-    health_status: str =Literal("Healthy","Sick","On Medication") 
+    health_status: str =Literal ["Healthy","Sick","On Medication"]
     status: Optional[str] = "Active"
     notes: Optional[str]
 

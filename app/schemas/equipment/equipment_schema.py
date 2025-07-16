@@ -5,7 +5,7 @@ from datetime import date, datetime
 class EquipmentBase(BaseModel):
     name: str
     purchase_date: date
-    status: str =Literal("Damaged,Slightly Damaged,Good Condition") 
+    status: str = Literal ["Damaged,Slightly Damaged,Good Condition"]
 
 
 class EquipmentCreate(EquipmentBase):

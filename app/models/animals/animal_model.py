@@ -7,13 +7,13 @@ class Animal(Base):
     __tablename__ = "animals"
 
     animal_id = Column(Integer, primary_key=True, index=True)
-    project_id = Column(Integer, ForeignKey("projects.project_id"))
-    name = Column(String, nullable=True)
-    species = Column(String, nullable=False)
-    breed = Column(String, nullable=True)
+    # project_id = Column(Integer, ForeignKey("projects.project_id"))
+    name = Column(String(50), nullable=True)
+    species = Column(String(50), nullable=False)
+    breed = Column(String(50), nullable=True)
     birth_date = Column(Date, nullable=True)
-    health_status = Column(String, default="Healthy")
-    status = Column(String, default="Active")  # e.g., Active, Sold, Dead
+    health_status = Column(String(50), default="Healthy")
+    status = Column(String(50), default="Active")  # e.g., Active, Sold, Dead
     notes = Column(Text, nullable=True)
     is_deleted = Column(Boolean, default=False)
     deleted_at = Column(DateTime, nullable=True)

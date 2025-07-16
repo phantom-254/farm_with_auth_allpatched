@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from app.models.tasks.task_model import Task
-from app.schemas.tasks import TaskCreate, TaskUpdate
+from app.schemas.tasks.tasks_schema import TaskCreate, TaskUpdate
 from datetime import datetime
 
 # Create task
