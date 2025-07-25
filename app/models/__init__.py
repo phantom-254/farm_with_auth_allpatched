@@ -6,4 +6,4 @@ from .tasks.task_model import Task
 from .yields.yield_model import Yield
 from .sales.sales_model import Sale
 from .animals.animal_model import Animal
-from.crops.crop_model import Crop
+from .crops.crop_model import Crop

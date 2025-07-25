@@ -5,7 +5,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from app.core.config import settings  
 
 DATABASE_URL = settings.DATABASE_URL 
-#DATABASE_URL = "mysql+pymysql://root:root123!@localhost:3306/farm_management"
+#DATABASE_URL = "mysql+pymysql://root:81022sam@localhost:3306/farm_management"
 
 engine = create_engine(DATABASE_URL) # type: ignore
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
