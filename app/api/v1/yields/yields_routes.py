@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from app.services.yields.yield_service import (
-    create_yield, get_all_yields, get_yield_by_id,
+    create_yields, get_all_yields, get_yield_by_id,
     update_yield, delete_yield
 )
 from app.schemas.yields.yields_schema import (
