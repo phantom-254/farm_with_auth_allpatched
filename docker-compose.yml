@@ -17,7 +17,7 @@ services:
   farm_backend:
     build: .
     depends_on:
-      - db
+      - farm_db
     ports:
       - "8000:8000"
     environment:
