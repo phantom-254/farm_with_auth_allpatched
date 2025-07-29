@@ -11,3 +11,5 @@ flask_jwt_extended
 flask_sqlalchemy
 flask_migrate
 flask_bcrypt
+gunicorn
+uvicorn[standard]
