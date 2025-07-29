@@ -9,7 +9,7 @@ class Crop(Base):
     __tablename__ = "crops"
 
     crop_id = Column(Integer, primary_key=True, index=True)
-    project_id = Column(Integer, ForeignKey("projects.project_id"))
+    project_id = Column(String(36), ForeignKey("projects.project_id"))
     name = Column(String(50), nullable=False)
     variety = Column(String(50), nullable=True)
     planting_date = Column(Date, nullable=True)
