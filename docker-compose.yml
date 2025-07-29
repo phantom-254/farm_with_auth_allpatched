@@ -21,7 +21,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=mysql+pymysql://user:password@farm_db/farm_db
+      - DATABASE_URL=mysql+pymysql://admin:admin123!@farm_db/farm_db
     volumes:
       - .:/app
 
