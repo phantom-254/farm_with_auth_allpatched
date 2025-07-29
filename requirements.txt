@@ -13,3 +13,5 @@ flask_migrate
 flask_bcrypt
 gunicorn
 uvicorn[standard]
+cryptography
+
