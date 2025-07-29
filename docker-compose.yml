@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  db:
+  farm_db:
     image: mysql:8.0
     restart: always
     environment:
@@ -14,7 +14,7 @@ services:
     ports:
       - "3306:3306"
 
-  backend:
+  farm_backend:
     build: .
     depends_on:
       - db
