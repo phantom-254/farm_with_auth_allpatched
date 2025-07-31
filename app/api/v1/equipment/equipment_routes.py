@@ -11,7 +11,7 @@ from app.schemas.equipment.equipment_schema import (
 )
 from app.db.session import get_db
 
-router = APIRouter()
+router = APIRouter(prefix="/equipment")
 
 @router.post("/equipment", response_model=EquipmentResponse)
 def create_equipment_route(equipment: EquipmentCreate, db: Session = Depends(get_db)):

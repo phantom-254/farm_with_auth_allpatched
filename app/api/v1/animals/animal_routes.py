@@ -11,7 +11,7 @@ from app.schemas.animals.animal_schema import (
 )
 from app.db.session import get_db
 
-router = APIRouter()
+router = APIRouter(prefix="/animals")
 
 @router.post("/animals", response_model=AnimalResponse)
 def create_animal_route(animal: AnimalCreate, db: Session = Depends(get_db)):

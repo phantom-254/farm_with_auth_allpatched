@@ -11,7 +11,7 @@ from app.schemas.sales.sales_schema import (
 )
 from app.db.session import get_db
 
-router = APIRouter()
+router = APIRouter(prefix="/sales")
 
 # Create sale
 @router.post("/sales", response_model=SaleResponse)

@@ -11,7 +11,7 @@ from app.schemas.tasks.tasks_schema import (
 )
 from app.db.session import get_db
 
-router = APIRouter()
+router = APIRouter(prefix="/tasks")
 
 @router.post("/tasks", response_model=TaskResponse)
 def create_task_route(task: TaskCreate, db: Session = Depends(get_db)):

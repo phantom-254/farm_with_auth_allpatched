@@ -11,10 +11,11 @@ def create_animal(db: Session, animal: Animal):
 def get_all_animals(db: Session):
     return db.query(Animal).filter(Animal.is_deleted == False).all()
 
-def get_animal_by_id(db: Session, animal_id: int):
+def get_animal_by_id(animal_id: str, db: Session):
     return db.query(Animal).filter(Animal.animal_id == animal_id, Animal.is_deleted == False).first()
 
-def update_animal(db: Session, animal_id: int, update_data: dict):
+
+def update_animal(db: Session, animal_id: str, update_data: dict):
     animal = db.query(Animal).filter(
         Animal.animal_id == animal_id,
         Animal.is_deleted == False
@@ -32,7 +33,7 @@ def update_animal(db: Session, animal_id: int, update_data: dict):
     return animal
 
 
-def delete_animal(db: Session, animal_id: int):
+def delete_animal(animal_id: str,db: Session):
     animal = db.query(Animal).filter(Animal.animal_id == animal_id, Animal.is_deleted == False).first()
     if not animal:
         return None

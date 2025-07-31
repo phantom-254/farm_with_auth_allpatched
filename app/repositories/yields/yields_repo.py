@@ -4,7 +4,7 @@ from app.schemas.yields.yields_schema import YieldCreate, YieldUpdate
 from datetime import datetime
 
 # Create yield
-def create_yields(yield_data: YieldCreate, db: Session):
+def create_yield(yield_data: YieldCreate, db: Session):
     db_yield = Yield(
         yield_id=yield_data.yield_id,
         project_id=yield_data.project_id,

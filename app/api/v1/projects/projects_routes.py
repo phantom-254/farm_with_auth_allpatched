@@ -11,7 +11,7 @@ from app.schemas.projects.projects_schema import (
 )
 from app.db.session import get_db
 
-router = APIRouter()
+router = APIRouter(prefix="/projects")
 
 @router.post("/projects", response_model=ProjectResponse)
 def create_project_route(project: ProjectCreate, db: Session = Depends(get_db)):

@@ -22,9 +22,13 @@ if config.config_file_name is not None:
 # from myapp.mymodel1 import Model1Base
 # from myapp.mymodel2 import Model2Base
 # target_metadata = [Model1Base.metadata, Model2Base.metadata]
+
+# --- Imported app configuration settings and models ---
+from app.core.config import settings  # Load .env via settings object
 from app.db.session import Base
-from app.models import User
-from app.models import Activity
+import app.models
+
+
 target_metadata = Base.metadata
 
 # --- Inject the actual DB URL into alembic config ---
@@ -47,9 +51,8 @@ def run_migrations_offline() -> None:
 
     Calls to context.execute() here emit the given string to the
     script output.
-
     """
-    url = config.get_main_option("sqlalchemy.url")
+    url = settings.DATABASE_URL  # Use .env-configured URL
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -66,7 +69,6 @@ def run_migrations_online() -> None:
 
     In this scenario we need to create an Engine
     and associate a connection with the context.
-
     """
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
@@ -76,7 +78,8 @@ def run_migrations_online() -> None:
 
     with connectable.connect() as connection:
         context.configure(
-            connection=connection, target_metadata=target_metadata
+            connection=connection,
+            target_metadata=target_metadata
         )
 
         with context.begin_transaction():

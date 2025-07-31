@@ -2,6 +2,7 @@ import datetime
 from sqlalchemy import Column, Integer, String, DateTime, Boolean
 from app.db.session import Base
 
+
 class User(Base):
     __tablename__ = "users"
     # User Model
@@ -11,7 +12,6 @@ class User(Base):
     password = Column(String(100))
     name = Column(String(100))
     role = Column(String(50))
-    profile_picture = Column(String(255), nullable=True) 
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.datetime.now)
     updated_at = Column(DateTime, default=datetime.datetime.now)

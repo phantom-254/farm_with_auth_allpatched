@@ -1,4 +1,3 @@
-# app/models/crops/crop_model.py
 
 from sqlalchemy import Column, Integer, String, Date, ForeignKey, Boolean, Text, DateTime
 from sqlalchemy.orm import relationship
@@ -8,7 +7,7 @@ from app.db.session import Base
 class Crop(Base):
     __tablename__ = "crops"
 
-    crop_id = Column(Integer, primary_key=True, index=True)
+    crop_id = Column(String(36), primary_key=True, index=True)
     project_id = Column(String(36), ForeignKey("projects.project_id"))
     name = Column(String(50), nullable=False)
     variety = Column(String(50), nullable=True)

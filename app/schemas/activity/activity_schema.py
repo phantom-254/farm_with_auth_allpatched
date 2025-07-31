@@ -20,7 +20,7 @@ class ActivityUpdate(BaseModel):
     cost: Optional[float] = None
 
 class ActivityResponse(ActivityBase):
-    activity_id: int
+    activity_id: str
     project_id: int
     is_deleted: bool
     deleted_at: Optional[datetime]

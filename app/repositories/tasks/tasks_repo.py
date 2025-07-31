@@ -21,11 +21,11 @@ def get_all_tasks(db: Session, skip: int = 0, limit: int = 100):
     return db.query(Task).filter(Task.is_deleted == False).offset(skip).limit(limit).all()
 
 # Get task by ID
-def get_task_by_id(task_id: int, db: Session):
+def get_task_by_id(task_id: str, db: Session):
     return db.query(Task).filter(Task.task_id == task_id, Task.is_deleted == False).first()
 
 # Update task
-def update_task(task_id: int, update_data: dict, db: Session):
+def update_task(task_id: str, update_data: dict, db: Session):
     task = db.query(Task).filter(Task.task_id == task_id, Task.is_deleted == False).first()
     if not task:
         return None
@@ -37,7 +37,7 @@ def update_task(task_id: int, update_data: dict, db: Session):
     return task
 
 # Soft delete task
-def delete_task(db: Session, task_id: int):
+def delete_task( task_id: str,db: Session):
     task = db.query(Task).filter(Task.task_id == task_id, Task.is_deleted == False).first()
     if not task:
         return None

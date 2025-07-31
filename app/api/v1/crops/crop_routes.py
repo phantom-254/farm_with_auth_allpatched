@@ -11,7 +11,7 @@ from app.schemas.crops.crop_schema import (
 )
 from app.db.session import get_db
 
-router = APIRouter()
+router = APIRouter(prefix='/crops')
 
 @router.post("/crops", response_model=CropResponse)
 def create_crop_route(crop: CropCreate, db: Session = Depends(get_db)):
