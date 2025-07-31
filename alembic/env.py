@@ -34,6 +34,7 @@ target_metadata = Base.metadata
 # --- Inject the actual DB URL into alembic config ---
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 
+
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")

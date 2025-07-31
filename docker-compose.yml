@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  farm_db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: farm_db
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin123!
+      MYSQL_ROOT_PASSWORD: root123!
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+
+  farm_backend:
+    build: .
+    depends_on:
+      - farm_db
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://admin:admin123!@farm_db:3306/farm_db 
+    volumes:
+      - .:/app
+
+volumes:
+  mysql_data:
