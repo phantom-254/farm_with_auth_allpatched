@@ -9,6 +9,7 @@ class UserBase(BaseModel):
     name: str
     role: str
     password: str
+    
 
 
 class UserCreate(UserBase):
@@ -24,7 +25,7 @@ class UserUpdate(BaseModel):
 
 class UserResponse(UserBase):
     id: int
-    name: str
+    name: Optional [str]= None
     role: str
     is_active: bool
     created_at: datetime.datetime

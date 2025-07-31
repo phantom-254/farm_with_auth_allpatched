@@ -2,13 +2,14 @@ import datetime
 from sqlalchemy import Column, String, DateTime, Float,Boolean
 from sqlalchemy.dialects.mysql import VARCHAR
 from app.db.session import Base
+from uuid import uuid4
 from sqlalchemy.orm import relationship
 
 
 class Project(Base):
     __tablename__ = "projects"
 
-    project_id = Column(String(36), primary_key=True, index=True)  # UUID or custom ID
+    project_id = Column(String(36), primary_key=True, index=True ,default=lambda: str(uuid4()))  # UUID or custom ID
     name = Column(String(100), nullable=False)
     type = Column(String(50), nullable=False)
     status = Column(String(50), default="Active", nullable=False)

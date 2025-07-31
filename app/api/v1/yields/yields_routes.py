@@ -11,7 +11,7 @@ from app.schemas.yields.yields_schema import (
 )
 from app.db.session import get_db
 
-router = APIRouter()
+router = APIRouter(prefix="/yields")
 
 @router.post("/yields", response_model=YieldResponse)
 def create_yield_route(yield_data: YieldCreate, db: Session = Depends(get_db)):

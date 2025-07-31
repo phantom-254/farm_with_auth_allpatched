@@ -13,13 +13,19 @@ class CropBase(BaseModel):
 class CropCreate(CropBase):
     project_id: int
 
+
 class CropUpdate(BaseModel):
+    project_id: Optional[str]
     name: Optional[str]
     variety: Optional[str]
     planting_date: Optional[date]
     expected_harvest_date: Optional[date]
-    status: Optional[str]
+    actual_harvest_date: Optional[date]
+    health_status: Optional[str]
     notes: Optional[str]
+    is_deleted: Optional[bool]
+
+
 
 class CropResponse(CropBase):
     crop_id: int

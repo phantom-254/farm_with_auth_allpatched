@@ -9,7 +9,7 @@ from app.services.users.users_service import (
 from app.schemas.users.users_schema import UserCreate, UserUpdate, UserResponse
 from app.db.session import get_db
 
-router = APIRouter()
+router = APIRouter(prefix="/users")
 
 # Create user
 @router.post("/create-user", response_model=UserResponse)

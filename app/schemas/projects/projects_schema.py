@@ -20,7 +20,7 @@ class ProjectUpdate(BaseModel):
     budget: Optional[float] = None
 
 class ProjectResponse(ProjectBase):
-    project_id: int
+    project_id: str
     is_deleted: bool
     deleted_at: Optional[datetime] = None
 

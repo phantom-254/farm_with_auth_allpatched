@@ -11,7 +11,7 @@ from app.schemas.activity.activity_schema import (
 )
 from app.db.session import get_db
 
-router = APIRouter()
+router = APIRouter(prefix="/activities")
 
 @router.post("/activities", response_model=ActivityResponse)
 def create_activity_route(activity: ActivityCreate, db: Session = Depends(get_db)):

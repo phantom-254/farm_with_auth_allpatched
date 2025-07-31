@@ -25,6 +25,7 @@ def on_startup():
     show_startup_banner()
     init_db()
 
+
 app.include_router(user_routes.router, prefix="/api/v1/users", tags=["users"])
 app.include_router(projects_routes.router, prefix="/api/v1/projects", tags=["projects"])
 app.include_router(activity_routes.router, prefix="/api/v1/activity", tags=["activity"])
@@ -35,6 +36,9 @@ app.include_router(crop_routes.router, prefix="/api/v1/crops", tags=["crops"])
 app.include_router(equipment_routes.router, prefix="/api/v1/equipment", tags=["equipment"])
 app.include_router(yields_routes.router, prefix="/api/v1/yields", tags=["yields"])
 
+@app.get("/")
+def root():
+    return {"message": "It works"}
 
 
 
