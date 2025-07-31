@@ -4,12 +4,12 @@ from typing import List, Optional
 from app.schemas.yields.yields_schema import YieldCreate, YieldUpdate
 from app.models.yields.yield_model import Yield
 from app.repositories.yields.yields_repo import (
-    create_yield, get_yield_by_id, get_all_yields,
+    create_yields, get_yield_by_id, get_all_yields,
     update_yield, delete_yield
 )
 
 def create_yield_service(yield_: YieldCreate, db: Session) -> Yield:
-    return create_yield(yield_, db)
+    return create_yields(yield_, db)
 
 def get_yield_by_id_service(yield_id: str, db: Session) -> Optional[Yield]:
     return get_yield_by_id(yield_id, db)

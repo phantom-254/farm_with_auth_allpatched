@@ -45,3 +45,9 @@ def restore_crop(db: Session, crop_id: str):
     db.commit()
     db.refresh(crop)
     return crop
+
+# TODO: Add update crop logic
+def update_crop(db: Session, crop_id: int):
+    crop = db.query(Crop).filter(Crop.crop_id == crop_id, Crop.is_deleted == True).first()
+    
+    return crop
